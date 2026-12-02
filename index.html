@@ -85,6 +85,7 @@
   .links{display:flex;gap:10px;flex-wrap:wrap}
   .links .btn{font-size:14px;padding:9px 16px}
 
+  .project + .project{margin-top:24px}
   .soon{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
   .soon div{border:1px dashed var(--line);border-radius:var(--radius);padding:26px;color:var(--muted)}
   .soon b{color:var(--txt);display:block;margin:6px 0 4px;font-size:18px}
@@ -185,8 +186,39 @@
     </div>
   </article>
 
-  <div class="soon">
-    <div><span class="tag">02 · COMING SOON</span><b>Accounts Receivable &amp; Cash Flow</b>Aging, DSO, collection risk and 13-week cash forecast.</div>
+
+  <article class="project">
+    <div>
+      <a class="shot" href="images/ar-overview.png" target="_blank"><img src="images/ar-overview.png" alt="Receivables Command Center — AR overview"></a>
+      <div class="thumbs" style="grid-template-columns:repeat(3,1fr)">
+        <a href="images/ar-customer-risk.png" target="_blank"><img src="images/ar-customer-risk.png" alt="Customer risk"></a>
+        <a href="images/ar-cash-forecast.png" target="_blank"><img src="images/ar-cash-forecast.png" alt="13-week cash forecast"></a>
+        <a href="images/ar-customer-detail.png" target="_blank"><img src="images/ar-customer-detail.png" alt="Customer detail drillthrough"></a>
+      </div>
+    </div>
+    <div>
+      <span class="tag">02 · POWER BI · TREASURY</span>
+      <h3>Accounts Receivable &amp; 13-Week Cash Forecast</h3>
+      <p>Aging, DSO and customer risk for the same distributor (120 customers, 4,374 invoices), plus a 13-week cash
+        forecast against a minimum-cash policy. Billing ties to project 01's revenue, so both reports tell one story.</p>
+      <ul class="findings">
+        <li><span class="v neg">+15d</span>DSO at 65 days vs a 50-day target, after a spike to 72 in October</li>
+        <li><span class="v neg">40%</span>of open AR held by Brazil, the slowest-paying country</li>
+        <li><span class="v neg">$1.15M</span>in disputed invoices from one customer, 3.5× its credit limit</li>
+        <li><span class="v neg">$0.79M</span>funding gap: cash falls below the minimum for 4 weeks in Dec–Jan</li>
+      </ul>
+      <div class="chips">
+        <span class="chip">Point-in-time AR</span><span class="chip">USERELATIONSHIP</span>
+        <span class="chip">Dynamic aging buckets</span><span class="chip">DSO vs target</span>
+        <span class="chip">Running cash balance</span><span class="chip">Credit risk</span><span class="chip">Drillthrough</span>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/Morinocox/powerbi-finance-portfolio/tree/main/02-ar-cashflow" target="_blank" rel="noopener">View project</a>
+      </div>
+    </div>
+  </article>
+
+  <div class="soon" style="grid-template-columns:1fr">
     <div><span class="tag">03 · COMING SOON</span><b>Sales Performance &amp; Forecast</b>Price / volume / mix, margin by customer and rolling forecast.</div>
   </div>
 </div></section>
@@ -227,7 +259,7 @@
 <section id="contact"><div class="wrap">
   <div class="contact">
     <h2>Let's talk</h2>
-    <p class="sub" style="margin-bottom:0">Open to remote FP&amp;A, financial analyst and BI roles, full-time or project-based.</p>
+    <p class="sub" style="margin-bottom:0">Available for FP&amp;A, financial reporting and Power BI projects. Let's talk about yours.</p>
     <div class="cta">
       <a class="btn primary" href="mailto:balderamiguelar@gmail.com">Email me</a>
       <a class="btn" href="https://www.linkedin.com/in/miguel-baldera/" target="_blank" rel="noopener">LinkedIn</a>
