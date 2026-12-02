@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miguel Baldera · Finance & Data Analyst</title>
+<meta name="description" content="Finance & Data Analyst — FP&A, variance analysis, forecasting, SAP FICO, Power BI and process automation. Portfolio of finance dashboards.">
+<meta property="og:title" content="Miguel Baldera · Finance & Data Analyst">
+<meta property="og:description" content="FP&A · Power BI · Automation. Finance dashboards built end to end.">
+<meta property="og:image" content="images/pnl-executive-summary.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B1220; --panel:#111A2E; --panel2:#0E1628; --line:#1E2A44;
+    --txt:#F1F5F9; --muted:#94A3B8; --dim:#64748B;
+    --cyan:#22D3EE; --violet:#A78BFA; --good:#34D399; --bad:#F87171;
+    --grad:linear-gradient(90deg,var(--cyan),var(--violet));
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* background glows + grid */
+  .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
+      background:
+        radial-gradient(600px 420px at 8% 0%,rgba(34,211,238,.18),transparent 70%),
+        radial-gradient(700px 500px at 100% 100%,rgba(167,139,250,.16),transparent 70%),
+        radial-gradient(circle,rgba(148,163,184,.10) 1px,transparent 1px) 0 0/32px 32px,
+        var(--bg)}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:rgba(11,18,32,.72);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:700;letter-spacing:.2px;display:flex;gap:10px;align-items:center}
+  .logo i{width:10px;height:10px;transform:rotate(45deg);background:var(--cyan);display:inline-block;box-shadow:0 0 12px var(--cyan)}
+  nav ul{display:flex;gap:28px;list-style:none;font-size:14px;color:var(--muted)}
+  nav ul a:hover{color:var(--txt)}
+  nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--grad);opacity:.6}
+
+  /* hero */
+  .hero{padding:96px 0 72px}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--cyan);letter-spacing:1.5px;text-transform:uppercase}
+  h1{font-size:clamp(40px,6vw,68px);line-height:1.05;font-weight:800;margin:16px 0 20px;letter-spacing:-1.5px}
+  h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:19px;color:var(--muted);max-width:640px}
+  .cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+  .btn{padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--panel);transition:.2s}
+  .btn:hover{border-color:var(--cyan);transform:translateY(-1px)}
+  .btn.primary{background:var(--cyan);color:var(--bg);border-color:var(--cyan);box-shadow:0 0 24px rgba(34,211,238,.35)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;position:relative;overflow:hidden}
+  .stat::before{content:"";position:absolute;top:0;left:16px;right:16px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.7}
+  .stat b{display:block;font-size:30px;font-weight:700}
+  .stat span{font-size:13px;color:var(--muted)}
+
+  /* sections */
+  section{padding:72px 0}
+  h2{font-size:32px;font-weight:700;letter-spacing:-.5px;margin-bottom:8px}
+  .sub{color:var(--muted);margin-bottom:36px}
+
+  /* project card */
+  .project{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;position:relative}
+  .project::before{content:"";position:absolute;top:0;left:22px;right:22px;height:1px;background:var(--grad)}
+  .shot{border-radius:14px;overflow:hidden;border:1px solid var(--line);display:block;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+  .shot img{width:100%;display:block;transition:transform .4s}
+  .shot:hover img{transform:scale(1.02)}
+  .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+  .thumbs a{border-radius:8px;overflow:hidden;border:1px solid var(--line);opacity:.8}
+  .thumbs a:hover{opacity:1;border-color:var(--cyan)}
+  .thumbs img{width:100%;display:block}
+  .tag{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--violet)}
+  .project h3{font-size:24px;margin:6px 0 10px}
+  .project p{color:var(--muted);font-size:15px}
+  .findings{list-style:none;margin:18px 0;display:grid;gap:10px}
+  .findings li{display:flex;gap:12px;font-size:14px;align-items:flex-start}
+  .findings .v{font-family:"JetBrains Mono",monospace;font-weight:500;min-width:74px;font-size:13px;padding:2px 8px;border-radius:6px;text-align:center}
+  .neg{color:var(--bad);background:rgba(248,113,113,.1)} .pos{color:var(--good);background:rgba(52,211,153,.1)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+  .chip{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--panel2)}
+  .links{display:flex;gap:10px;flex-wrap:wrap}
+  .links .btn{font-size:14px;padding:9px 16px}
+
+  .soon{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+  .soon div{border:1px dashed var(--line);border-radius:var(--radius);padding:26px;color:var(--muted)}
+  .soon b{color:var(--txt);display:block;margin:6px 0 4px;font-size:18px}
+
+  /* experience */
+  .timeline{display:grid;gap:14px}
+  .job{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:20px 22px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+  .job .when{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--dim);padding-top:3px}
+  .job b{font-size:17px} .job em{font-style:normal;color:var(--cyan)}
+  .job p{color:var(--muted);font-size:14px;margin-top:4px}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .skill{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .skill h4{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .skill h4::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--grad)}
+  .skill .chips{margin:0}
+
+  /* contact */
+  .contact{text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:56px 24px;position:relative;overflow:hidden}
+  .contact::after{content:"";position:absolute;inset:auto -20% -60% -20%;height:300px;background:radial-gradient(closest-side,rgba(34,211,238,.18),transparent)}
+  .contact .cta{justify-content:center}
+  footer{padding:40px 0;color:var(--dim);font-size:13px;text-align:center}
+
+  @media (max-width:860px){
+    nav ul{display:none}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .project{grid-template-columns:1fr}
+    .soon,.skills{grid-template-columns:1fr}
+    .job{grid-template-columns:1fr;gap:4px}
+  }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<nav><div class="wrap">
+  <a class="logo" href="#"><i></i>Miguel Baldera</a>
+  <ul>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Finance &amp; Data Analyst · Argentina · Remote</div>
+  <h1>I turn financial data<br>into <span class="g">decisions</span>.</h1>
+  <p class="lead">FP&amp;A analyst who builds his own BI. Budgeting, forecasting and variance analysis,
+    backed by SAP FICO experience, Power BI dashboards and Python / RPA automation.</p>
+  <div class="cta">
+    <a class="btn primary" href="#projects">See my work</a>
+    <a class="btn" href="https://github.com/Morinocox/powerbi-finance-portfolio" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/miguel-baldera/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>10+</b><span>years in finance &amp; operations</span></div>
+    <div class="stat"><b>EY · JPM</b><span>Big 4 and global bank background</span></div>
+    <div class="stat"><b>SAP FICO</b><span>ERP-level finance data</span></div>
+    <div class="stat"><b>Power BI</b><span>DAX · Power Query · TMDL</span></div>
+  </div>
+</div></header>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="sub">Built end to end: synthetic data in Python, star-schema model, DAX, and report design.</p>
+
+  <article class="project">
+    <div>
+      <a class="shot" href="images/pnl-executive-summary.png" target="_blank"><img src="images/pnl-executive-summary.png" alt="P&amp;L Command Center — executive summary"></a>
+      <div class="thumbs">
+        <a href="images/pnl-statement.png" target="_blank"><img src="images/pnl-statement.png" alt="P&amp;L statement"></a>
+        <a href="images/pnl-variance-drivers.png" target="_blank"><img src="images/pnl-variance-drivers.png" alt="Variance drivers"></a>
+        <a href="images/pnl-full-year-outlook.png" target="_blank"><img src="images/pnl-full-year-outlook.png" alt="Full-year outlook"></a>
+        <a href="images/pnl-account-detail.png" target="_blank"><img src="images/pnl-account-detail.png" alt="Account detail drillthrough"></a>
+      </div>
+    </div>
+    <div>
+      <span class="tag">01 · POWER BI · FP&amp;A</span>
+      <h3>P&amp;L Performance &amp; Variance Analysis</h3>
+      <p>Actual vs Budget vs Forecast for an industrial distributor (3 business units, 4 countries, 2024–2026).
+        Answers the three monthly CFO questions: are we on budget, why, and where will we land.</p>
+      <ul class="findings">
+        <li><span class="v neg">−35%</span>2025 net income vs budget; revenue miss of $1.45M</li>
+        <li><span class="v neg">85%</span>of the revenue gap traced to one country (Brazil)</li>
+        <li><span class="v neg">−4.6pp</span>gross margin drop from an input-cost spike</li>
+        <li><span class="v neg">+33%</span>freight overrun the Q4 forecast missed</li>
+      </ul>
+      <div class="chips">
+        <span class="chip">Star schema</span><span class="chip">P&amp;L from one DAX measure</span>
+        <span class="chip">Dynamic format strings</span><span class="chip">Variance bridge</span>
+        <span class="chip">Decomposition tree</span><span class="chip">Drillthrough</span><span class="chip">Python data gen</span>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/Morinocox/powerbi-finance-portfolio/tree/main/01-pnl-variance" target="_blank" rel="noopener">View project</a>
+      </div>
+    </div>
+  </article>
+
+  <div class="soon">
+    <div><span class="tag">02 · COMING SOON</span><b>Accounts Receivable &amp; Cash Flow</b>Aging, DSO, collection risk and 13-week cash forecast.</div>
+    <div><span class="tag">03 · COMING SOON</span><b>Sales Performance &amp; Forecast</b>Price / volume / mix, margin by customer and rolling forecast.</div>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <p class="sub">Finance first, data second, and the bridge between them.</p>
+  <div class="timeline">
+    <div class="job"><div class="when">2025 — present</div><div><b>Finance &amp; Data Analyst</b> · <em>Freelance</em>
+      <p>Financial reporting, Power BI dashboards, forecasting and process automation for small and mid-size companies.</p></div></div>
+    <div class="job"><div class="when">2021 — 2025</div><div><b>Supply Chain Specialist</b> · <em>Tenaris</em>
+      <p>Global budgeting and forecasting, Actual vs Forecast analysis, Power BI dashboards, Python and Blue Prism automation.</p></div></div>
+    <div class="job"><div class="when">Global finance</div><div><b>Client Financial Management Sr. Analyst</b>
+      <p>SAP FICO, P&amp;L and variance management, budgeting and forecasting, US GAAP contract compliance.</p></div></div>
+    <div class="job"><div class="when">2017 — 2018</div><div><b>Back Office Sr. Analyst</b> · <em>JP Morgan</em>
+      <p>Brokerage account operations.</p></div></div>
+    <div class="job"><div class="when">2015 — 2017</div><div><b>Senior Tax Preparer</b> · <em>EY</em>
+      <p>Tax compliance and preparation.</p></div></div>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <p class="sub">The toolkit behind the dashboards.</p>
+  <div class="skills">
+    <div class="skill"><h4>Finance</h4><div class="chips">
+      <span class="chip">FP&amp;A</span><span class="chip">Budgeting</span><span class="chip">Forecasting</span>
+      <span class="chip">Variance analysis</span><span class="chip">P&amp;L management</span><span class="chip">US GAAP</span></div></div>
+    <div class="skill"><h4>Data &amp; BI</h4><div class="chips">
+      <span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query (M)</span>
+      <span class="chip">Data modeling</span><span class="chip">SQL</span><span class="chip">Excel</span></div></div>
+    <div class="skill"><h4>Systems &amp; Automation</h4><div class="chips">
+      <span class="chip">SAP FICO</span><span class="chip">Python</span><span class="chip">pandas</span>
+      <span class="chip">Blue Prism RPA</span><span class="chip">Git</span></div></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="contact">
+    <h2>Let's talk</h2>
+    <p class="sub" style="margin-bottom:0">Open to remote FP&amp;A, financial analyst and BI roles, full-time or project-based.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:balderamiguelar@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/miguel-baldera/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/Morinocox" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</div></section>
+
+<footer>© 2026 Miguel Baldera · All dashboard data is synthetic</footer>
+</body>
+</html>
