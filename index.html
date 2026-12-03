@@ -57,6 +57,12 @@
   .stat::before{content:"";position:absolute;top:0;left:16px;right:16px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.7}
   .stat b{display:block;font-size:30px;font-weight:700}
   .stat span{font-size:13px;color:var(--muted)}
+  .stat b.co{font-size:21px;line-height:45px;white-space:nowrap}
+  @media (max-width:600px){
+    .stat{padding:16px}
+    .stat b{font-size:22px;line-height:1.25;margin-bottom:6px}
+    .stat b.co{font-size:18px;line-height:1.25;white-space:normal}
+  }
 
   /* sections */
   section{padding:72px 0}
@@ -145,7 +151,7 @@
   </div>
   <div class="stats">
     <div class="stat"><b>10+</b><span>years in finance &amp; operations</span></div>
-    <div class="stat"><b style="font-size:21px;line-height:45px;white-space:nowrap">Accenture · Tenaris</b><span>Global corporate finance &amp; analytics</span></div>
+    <div class="stat"><b class="co">Accenture · Tenaris</b><span>Global corporate finance &amp; analytics</span></div>
     <div class="stat"><b>SAP FICO</b><span>ERP-level finance data</span></div>
     <div class="stat"><b>Power BI</b><span>DAX · Power Query · TMDL</span></div>
   </div>
