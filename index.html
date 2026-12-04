@@ -258,9 +258,38 @@
     </div>
   </article>
 
-  <div class="soon" style="grid-template-columns:1fr">
-    <div><span class="tag">04 · COMING SOON</span><b>Sales Performance &amp; Forecast</b>Price / volume / mix, margin by customer and rolling forecast.</div>
-  </div>
+  <article class="project">
+    <div>
+      <a class="shot" href="images/sales-home.png" target="_blank"><img src="images/sales-home.png" alt="Sales Command Center — home"></a>
+      <div class="thumbs">
+        <a href="images/sales-overview.png" target="_blank"><img src="images/sales-overview.png" alt="Executive overview"></a>
+        <a href="images/sales-pvm.png" target="_blank"><img src="images/sales-pvm.png" alt="Price, volume and mix bridge"></a>
+        <a href="images/sales-customers.png" target="_blank"><img src="images/sales-customers.png" alt="Customers and margin"></a>
+        <a href="images/sales-forecast.png" target="_blank"><img src="images/sales-forecast.png" alt="Rolling forecast"></a>
+      </div>
+    </div>
+    <div>
+      <span class="tag">04 · SQL SERVER · POWER BI · SALES</span>
+      <h3>Sales Performance &amp; Forecast</h3>
+      <p>Why sales changed, who drives margin and where the year will land, for the same distributor as projects
+        01 and 02. Raw extracts go through a SQL Server pipeline (staging, data-quality rules, star schema with
+        SCD Type 2) before Power BI reads them. Net sales tie to the P&amp;L to the cent.</p>
+      <ul class="findings">
+        <li><span class="v pos">+14.4%</span>revenue year to date: price +$1.9M, volume +$6.8M, mix −$4.0M</li>
+        <li><span class="v neg">−$4.0M</span>mix effect as sales shifted to low-margin PPE consumables</li>
+        <li><span class="v pos">+0.5%</span>year-end landing vs budget ($40.4M) with the rolling forecast</li>
+        <li><span class="v neg">54</span>bad rows caught in SQL before reaching the report</li>
+      </ul>
+      <div class="chips">
+        <span class="chip">SQL Server</span><span class="chip">Data-quality rules</span>
+        <span class="chip">SCD Type 2</span><span class="chip">Price-volume-mix</span>
+        <span class="chip">Self-writing narrative</span><span class="chip">SVG sparklines in DAX</span><span class="chip">Rolling forecast</span>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/Morinocox/powerbi-finance-portfolio/tree/main/04-sales-performance" target="_blank" rel="noopener">View project</a>
+      </div>
+    </div>
+  </article>
 </div></section>
 
 <section id="experience"><div class="wrap">
